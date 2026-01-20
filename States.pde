@@ -1,6 +1,6 @@
 class StartState implements GameState {
   GameManager gm;
-  StartState(GameManager gm) { this.gm = gm; }
+  StartState(GameManager gm) { this.gm = gm; } 
 
   public void enter() {}
   public void exit() {}
@@ -21,11 +21,11 @@ class StartState implements GameState {
   public void mouseReleased() {}
 }
 
-class EndState implements GameState {
+class EndState implements GameState { 
   GameManager gm;
   EndState(GameManager gm) { this.gm = gm; }
 
-  public void enter() {}
+  public void enter() {} 
   public void exit() {}
   
   public void update() {}
@@ -36,7 +36,7 @@ class EndState implements GameState {
     int total1 = gm.p1.totalStrokes();
     int total2 = gm.p2.totalStrokes();
 
-    String result =
+    String result = 
       (total1 < total2) ? "Player 1 Wins!" :
       (total2 < total1) ? "Player 2 Wins!" : "It's a Tie!";
 

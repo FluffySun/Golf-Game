@@ -1,5 +1,5 @@
 class PlayState implements GameState {
-  GameManager gm;
+  GameManager gm; 
   LevelPreset curLevel;
   boolean aiming;
   PVector startDrag;
@@ -30,7 +30,7 @@ public void update() {
     }
 
     if (gm.level > 2) {
-      gm.switchTo(gm.endState);
+      gm.switchTo(gm.endState); 
     } else {
       enter();
     }
@@ -78,15 +78,15 @@ public void update() {
     PVector endDrag = new PVector(mouseX, mouseY);
     PVector diff     = PVector.sub(startDrag, endDrag);
 
-    float pullDist   = diff.mag();
+    float pullDist   = diff.mag(); 
     float powerScale = 0.50;  
 
     if (pullDist > 5) {
-      PVector force = diff.copy().normalize().mult(pullDist * powerScale);
+      PVector force = diff.copy().normalize().mult(pullDist * powerScale); 
       curLevel.ball.applyImpulse(force.x, force.y);
 
       Player cp = (gm.turn == 0 ? gm.p1 : gm.p2);
-      cp.addStroke(gm.level);
+      cp.addStroke(gm.level); 
     }
   }
 }

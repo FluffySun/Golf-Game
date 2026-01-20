@@ -13,7 +13,6 @@ void setup() {
   world.setEdges();
   world.setGrabbable(false);
 
-
   game = new GameManager();
 }
 

@@ -1,22 +1,25 @@
 class GolfBall {
   FCircle body;
 
-  float stopVelEps = 1.2; 
-  float stopMoveEps = 0.6;  
-  int stopFramesNeed = 12;  
+  float stop = 1.2;          
+  float move = 0.6;          
+  int continueStop = 12;     
+
+  float bouncy = 0.3;        
+  float rabbit = 0.6;        
 
   PVector lastPos = new PVector();
-  int stillFrames = 0;
+  int stillFrames = 0; 
 
   GolfBall(float x, float y) {
     body = new FCircle(18);
     body.setPosition(x, y);
 
-    body.setRestitution(0.3); 
-    body.setFriction(0.2);   
-    body.setDamping(0.6);     
+    body.setRestitution(bouncy);
+    body.setFriction(0.2);
+    body.setDamping(rabbit);
 
-    lastPos.set(x, y);
+    lastPos.set(x, y);  
   }
 
   float x() { return body.getX(); }
@@ -38,12 +41,12 @@ class GolfBall {
     float dy = y() - lastPos.y;
     float moved = sqrt(dx*dx + dy*dy);
 
-    if (speed < stopVelEps && moved < stopMoveEps) {
-      stillFrames++;
-      if (stillFrames >= stopFramesNeed) {
+    if (speed < stop && moved < move) {
+      stillFrames++; 
+      if (stillFrames >= continueStop) {
         body.setVelocity(0, 0);
         body.setAngularVelocity(0);
-        stillFrames = stopFramesNeed;
+        stillFrames = continueStop;
       }
     } else {
       stillFrames = 0;
@@ -53,7 +56,7 @@ class GolfBall {
   }
 
   boolean isStopped() {
-    return abs(body.getVelocityX()) < 0.3 && abs(body.getVelocityY()) < 0.3;
+    return abs(body.getVelocityX()) < 5 && abs(body.getVelocityY()) < 5;
   }
 }
 

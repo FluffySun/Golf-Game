@@ -25,7 +25,7 @@ class LevelPreset {
   ArrayList<Obstacle> obstacles;
 
   float wallT = 30;        
-  float margin = 20;        
+  float margin = 20;       
 
   LevelPreset(int idx) {
     obstacles = new ArrayList<Obstacle>();
